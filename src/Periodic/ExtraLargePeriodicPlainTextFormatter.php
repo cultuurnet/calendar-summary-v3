@@ -11,7 +11,7 @@ use CultuurNet\CalendarSummaryV3\PlainTextSummaryBuilder;
 use CultuurNet\CalendarSummaryV3\PlainTextWeekSchemeFormatter;
 use CultuurNet\CalendarSummaryV3\Translator;
 
-final class ExtraLargePeriodicPlainTextFormatter implements PeriodicFormatterInterface
+final readonly class ExtraLargePeriodicPlainTextFormatter implements PeriodicFormatterInterface
 {
     private DateFormatter $formatter;
 

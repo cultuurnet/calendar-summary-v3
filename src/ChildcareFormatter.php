@@ -6,11 +6,10 @@ namespace CultuurNet\CalendarSummaryV3;
 
 use CultuurNet\CalendarSummaryV3\Offer\Childcare;
 use CultuurNet\CalendarSummaryV3\Offer\Offer;
+use LogicException;
 
 final class ChildcareFormatter
 {
-    private Translator $translator;
-
     /**
      * @var Childcare[]
      */
@@ -24,9 +23,8 @@ final class ChildcareFormatter
 
     private bool $capitalize = false;
 
-    private function __construct(Translator $translator)
+    private function __construct(private Translator $translator)
     {
-        $this->translator = $translator;
     }
 
     public static function forChildcare(Childcare $childcare, Translator $translator): self
@@ -182,19 +180,23 @@ final class ChildcareFormatter
         $start = $childcare->getStart();
         $end = $childcare->getEnd();
 
-        if ($end === null) {
+        if ($start !== null && $end !== null) {
+            return $this->translator->translate('from_hour')
+                . ' ' . OpeningHourFormatter::format($start)
+                . ' ' . $this->translator->translate('till_hour')
+                . ' ' . OpeningHourFormatter::format($end);
+        }
+
+        if ($start !== null) {
             return $this->translator->translate('childcare_from')
                 . ' ' . OpeningHourFormatter::format($start);
         }
 
-        if ($start === null) {
+        if ($end !== null) {
             return $this->translator->translate('childcare_till')
                 . ' ' . OpeningHourFormatter::format($end);
         }
 
-        return $this->translator->translate('from_hour')
-            . ' ' . OpeningHourFormatter::format($start)
-            . ' ' . $this->translator->translate('till_hour')
-            . ' ' . OpeningHourFormatter::format($end);
+        throw new LogicException('Childcare needs at least a start or an end');
     }
 }

@@ -11,16 +11,10 @@ use CultuurNet\CalendarSummaryV3\HtmlWeekSchemeFormatter;
 use CultuurNet\CalendarSummaryV3\Translator;
 use CultuurNet\CalendarSummaryV3\Offer\Offer;
 
-final class LargePermanentHTMLFormatter implements PermanentFormatterInterface
+final readonly class LargePermanentHTMLFormatter implements PermanentFormatterInterface
 {
-    /**
-     * @var Translator
-     */
-    private $translator;
-
-    public function __construct(Translator $translator)
+    public function __construct(private Translator $translator)
     {
-        $this->translator = $translator;
     }
 
     public function format(Offer $offer): string

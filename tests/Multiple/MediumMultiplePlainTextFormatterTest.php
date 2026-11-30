@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3\Multiple;
 
+use Cake\Chronos\Chronos;
 use CultuurNet\CalendarSummaryV3\Offer\BookingAvailability;
 use CultuurNet\CalendarSummaryV3\Offer\CalendarType;
 use CultuurNet\CalendarSummaryV3\Offer\Offer;
@@ -11,6 +12,8 @@ use CultuurNet\CalendarSummaryV3\Offer\OfferType;
 use CultuurNet\CalendarSummaryV3\Offer\Status;
 use CultuurNet\CalendarSummaryV3\PlainTextFixture;
 use CultuurNet\CalendarSummaryV3\Translator;
+use CultuurNet\UDB3\Search\FileReader;
+use CultuurNet\UDB3\Search\Json;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 
@@ -26,11 +29,17 @@ final class MediumMultiplePlainTextFormatterTest extends TestCase
     protected function setUp(): void
     {
         $this->formatter = new MediumMultiplePlainTextFormatter(new Translator('nl_NL'), false);
+        Chronos::setTestNow(new Chronos('2021-05-03'));
+    }
+
+    protected function tearDown(): void
+    {
+        Chronos::setTestNow();
     }
 
     public function testFormatPlainTextMultipleDateMediumOneDay(): void
     {
-        $subEvents = json_decode(file_get_contents(__DIR__ . '/data/sub-events.json'), true);
+        $subEvents = Json::decodeAssociatively(FileReader::read(__DIR__ . '/data/sub-events.json'));
         $event = new Offer(
             OfferType::event(),
             new Status('Available', []),
@@ -61,7 +70,7 @@ final class MediumMultiplePlainTextFormatterTest extends TestCase
 
     public function testFormatPlainTextMultipleOnSameDay(): void
     {
-        $subEvents = json_decode(file_get_contents(__DIR__ . '/data/sub-events-same-day.json'), true);
+        $subEvents = Json::decodeAssociatively(FileReader::read(__DIR__ . '/data/sub-events-same-day.json'));
         $event = new Offer(
             OfferType::event(),
             new Status('Available', []),
@@ -94,7 +103,7 @@ final class MediumMultiplePlainTextFormatterTest extends TestCase
 
     public function testFormatPlainTextMultipleDateMediumMoreDays(): void
     {
-        $subEvents = json_decode(file_get_contents(__DIR__ . '/data/sub-events-more-days.json'), true);
+        $subEvents = Json::decodeAssociatively(FileReader::read(__DIR__ . '/data/sub-events-more-days.json'));
         $event = new Offer(
             OfferType::event(),
             new Status('Available', []),
@@ -125,7 +134,7 @@ final class MediumMultiplePlainTextFormatterTest extends TestCase
 
     public function testFormatPlainTextMultipleDateMediumOneDayWithUnavailableStatus(): void
     {
-        $subEvents = json_decode(file_get_contents(__DIR__ . '/data/sub-events.json'), true);
+        $subEvents = Json::decodeAssociatively(FileReader::read(__DIR__ . '/data/sub-events.json'));
         $event = new Offer(
             OfferType::event(),
             new Status('Unavailable', []),
@@ -156,7 +165,7 @@ final class MediumMultiplePlainTextFormatterTest extends TestCase
 
     public function testFormatPlainTextMultipleDateMediumOneDayWithUnavailableStatusForSingleSubEvent(): void
     {
-        $subEvents = json_decode(file_get_contents(__DIR__ . '/data/sub-events.json'), true);
+        $subEvents = Json::decodeAssociatively(FileReader::read(__DIR__ . '/data/sub-events.json'));
         $event = new Offer(
             OfferType::event(),
             new Status('Available', []),
@@ -198,7 +207,7 @@ final class MediumMultiplePlainTextFormatterTest extends TestCase
     {
         $formatter = new MediumMultiplePlainTextFormatter(new Translator('nl_NL'), true);
 
-        $subEvents = json_decode(file_get_contents(__DIR__ . '/data/sub-events.json'), true);
+        $subEvents = Json::decodeAssociatively(FileReader::read(__DIR__ . '/data/sub-events.json'));
         $event = new Offer(
             OfferType::event(),
             new Status('Available', []),
@@ -226,6 +235,59 @@ final class MediumMultiplePlainTextFormatterTest extends TestCase
         $this->assertEquals(
             $expectedOutput,
             $formatter->format($event)
+        );
+    }
+
+    public function testItHidesOnlyTheDatesThatHaveEnded(): void
+    {
+        Chronos::setTestNow(new Chronos('2021-05-03T12:00:00+02:00'));
+        $past = $this->subEvent('2021-04-01T10:00:00+02:00', '2021-04-01T11:00:00+02:00');
+        $endsThisAfternoon = $this->subEvent('2021-05-03T13:00:00+02:00', '2021-05-03T14:00:00+02:00');
+        $future = $this->subEvent('2021-06-01T10:00:00+02:00', '2021-06-01T11:00:00+02:00');
+
+        $this->assertSame(
+            $this->formatter->format($this->multiple($endsThisAfternoon, $future)),
+            (new MediumMultiplePlainTextFormatter(new Translator('nl_NL'), true))->format(
+                $this->multiple($past, $endsThisAfternoon, $future)
+            )
+        );
+    }
+
+    public function testItShowsADayWithMoreThanOneDateOnce(): void
+    {
+        $event = $this->multiple(
+            $this->subEvent('2021-06-01T10:00:00+02:00', '2021-06-01T11:00:00+02:00'),
+            $this->subEvent('2021-06-01T20:00:00+02:00', '2021-06-01T22:00:00+02:00')
+        );
+
+        $this->assertSame(
+            $this->formatter->format($this->multiple(
+                $this->subEvent('2021-06-01T10:00:00+02:00', '2021-06-01T11:00:00+02:00')
+            )),
+            $this->formatter->format($event)
+        );
+    }
+
+    private function multiple(Offer ...$subEvents): Offer
+    {
+        return (new Offer(
+            OfferType::event(),
+            new Status('Available', []),
+            new BookingAvailability('Available'),
+            null,
+            null,
+            CalendarType::multiple()
+        ))->withSubEvents($subEvents);
+    }
+
+    private function subEvent(string $startDate, string $endDate): Offer
+    {
+        return new Offer(
+            OfferType::event(),
+            new Status('Available', []),
+            new BookingAvailability('Available'),
+            new DateTimeImmutable($startDate),
+            new DateTimeImmutable($endDate)
         );
     }
 }

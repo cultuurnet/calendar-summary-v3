@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3;
 
-final class Translator
+use InvalidArgumentException;
+
+final readonly class Translator
 {
-    private string $locale;
     private array $messages;
 
-    public function __construct(string $locale)
+    public function __construct(private string $locale)
     {
         $this->messages = [
             'en' => [
@@ -131,8 +132,8 @@ final class Translator
                 'till_included' => 'bis',
                 'till_hour' => 'bis',
                 'closed' => 'geschlossen',
-                'open_at' => 'öffnen',
-                'open_at_consecutive_days' => 'öffnen',
+                'open_at' => 'geöffnet',
+                'open_at_consecutive_days' => 'geöffnet',
                 'at' => 'um',
                 'open_every_day' => 'Jeden Tag geöffnet',
                 'and' => 'und',
@@ -162,7 +163,10 @@ final class Translator
             ],
         ];
 
-        $this->locale = $locale;
+        // Fail on construction rather than on the first label, which would surface as an undefined index.
+        if (!isset($this->messages[$this->getLanguageCode()])) {
+            throw new InvalidArgumentException('Unsupported locale: ' . $locale);
+        }
     }
 
     public function translate(string $key): string

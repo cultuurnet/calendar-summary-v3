@@ -6,25 +6,22 @@ namespace CultuurNet\CalendarSummaryV3\Offer;
 
 use InvalidArgumentException;
 
-final class OfferType
+final readonly class OfferType
 {
-    private const EVENT = 'event';
-    private const PLACE = 'place';
+    private const string EVENT = 'event';
+    private const string PLACE = 'place';
 
-    private const ALLOWED_VALUES = [
+    private const array ALLOWED_VALUES = [
         self::EVENT,
         self::PLACE,
     ];
 
-    /**
-     * @var string
-     */
-    private $value;
+    private string $value;
 
     public function __construct(string $value)
     {
         if (!in_array($value, self::ALLOWED_VALUES)) {
-            throw new InvalidArgumentException('Invalid CalendarType: ' . $value);
+            throw new InvalidArgumentException('Invalid OfferType: ' . $value);
         }
         $this->value = $value;
     }

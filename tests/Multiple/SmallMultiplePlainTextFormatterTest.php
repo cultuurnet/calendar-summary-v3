@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3\Multiple;
 
-use Carbon\CarbonImmutable;
-use CultuurNet\CalendarSummaryV3\CalendarSummaryTester;
+use Cake\Chronos\Chronos;
 use CultuurNet\CalendarSummaryV3\Offer\BookingAvailability;
 use CultuurNet\CalendarSummaryV3\Offer\CalendarType;
 use CultuurNet\CalendarSummaryV3\Offer\Offer;
@@ -28,7 +27,12 @@ final class SmallMultiplePlainTextFormatterTest extends TestCase
     protected function setUp(): void
     {
         $this->formatter = new SmallMultiplePlainTextFormatter(new Translator('nl_NL'));
-        CalendarSummaryTester::setTestNow(2021, 5, 3);
+        Chronos::setTestNow(new Chronos('2021-05-03'));
+    }
+
+    protected function tearDown(): void
+    {
+        Chronos::setTestNow();
     }
 
     public function testFormatMultipleWithoutLeadingZeroes(): void
@@ -54,8 +58,8 @@ final class SmallMultiplePlainTextFormatterTest extends TestCase
             OfferType::event(),
             new Status('Available', []),
             new BookingAvailability('Available'),
-            CarbonImmutable::create(2021, 5, 3)->setTime(11, 30),
-            CarbonImmutable::create(2021, 5, 3)->setTime(20, 30),
+            new Chronos('2021-05-03 11:30'),
+            new Chronos('2021-05-03 20:30'),
             CalendarType::multiple()
         );
 
@@ -71,8 +75,8 @@ final class SmallMultiplePlainTextFormatterTest extends TestCase
             OfferType::event(),
             new Status('Available', []),
             new BookingAvailability('Available'),
-            CarbonImmutable::create(2021, 5, 3)->setTime(18, 0),
-            CarbonImmutable::create(2021, 5, 3)->setTime(21, 30),
+            new Chronos('2021-05-03 18:00'),
+            new Chronos('2021-05-03 21:30'),
             CalendarType::multiple()
         );
 
@@ -88,8 +92,8 @@ final class SmallMultiplePlainTextFormatterTest extends TestCase
             OfferType::event(),
             new Status('Available', []),
             new BookingAvailability('Available'),
-            CarbonImmutable::create(2021, 5, 4)->setTime(18, 0),
-            CarbonImmutable::create(2021, 5, 4)->setTime(21, 30),
+            new Chronos('2021-05-04 18:00'),
+            new Chronos('2021-05-04 21:30'),
             CalendarType::multiple()
         );
 
@@ -105,8 +109,8 @@ final class SmallMultiplePlainTextFormatterTest extends TestCase
             OfferType::event(),
             new Status('Available', []),
             new BookingAvailability('Available'),
-            CarbonImmutable::create(2021, 5, 9)->setTime(18, 0),
-            CarbonImmutable::create(2021, 5, 9)->setTime(21, 30),
+            new Chronos('2021-05-09 18:00'),
+            new Chronos('2021-05-09 21:30'),
             CalendarType::multiple()
         );
 

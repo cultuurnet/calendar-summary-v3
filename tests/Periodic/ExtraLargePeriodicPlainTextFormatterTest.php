@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3\Periodic;
 
-use Carbon\CarbonImmutable;
-use CultuurNet\CalendarSummaryV3\CalendarSummaryTester;
+use Cake\Chronos\Chronos;
 use CultuurNet\CalendarSummaryV3\Offer\AdjustedDay;
 use CultuurNet\CalendarSummaryV3\Offer\BookingAvailability;
 use CultuurNet\CalendarSummaryV3\Offer\CalendarType;
@@ -30,13 +29,13 @@ final class ExtraLargePeriodicPlainTextFormatterTest extends TestCase
     protected function setUp(): void
     {
         // Monday 10 August 2026, so the adjusted days in November 2026 are upcoming.
-        CalendarSummaryTester::setTestNow(2026, 8, 10);
+        Chronos::setTestNow(new Chronos('2026-08-10'));
         $this->formatter = new ExtraLargePeriodicPlainTextFormatter(new Translator('nl_NL'));
     }
 
     protected function tearDown(): void
     {
-        CarbonImmutable::setTestNow();
+        Chronos::setTestNow();
     }
 
     public function testFormatAPeriodWithSingleTimeBlocks(): void

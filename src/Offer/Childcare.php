@@ -6,7 +6,7 @@ namespace CultuurNet\CalendarSummaryV3\Offer;
 
 use InvalidArgumentException;
 
-final class Childcare
+final readonly class Childcare
 {
     private ?string $start;
 

@@ -11,18 +11,12 @@ use CultuurNet\CalendarSummaryV3\PlainTextSummaryBuilder;
 use CultuurNet\CalendarSummaryV3\RelativeDatePlainTextFormatter;
 use CultuurNet\CalendarSummaryV3\Translator;
 
-final class SmallMultiplePlainTextFormatter implements MultipleFormatterInterface
+final readonly class SmallMultiplePlainTextFormatter implements MultipleFormatterInterface
 {
     use RelativeDatePlainTextFormatter;
-    /**
-     * @var DateFormatter
-     */
-    private $formatter;
+    private DateFormatter $formatter;
 
-    /**
-     * @var Translator
-     */
-    private $translator;
+    private Translator $translator;
 
     public function __construct(Translator $translator)
     {

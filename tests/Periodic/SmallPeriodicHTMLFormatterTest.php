@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3\Periodic;
 
-use CultuurNet\CalendarSummaryV3\CalendarSummaryTester;
+use Cake\Chronos\Chronos;
 use CultuurNet\CalendarSummaryV3\HtmlFixture;
 use CultuurNet\CalendarSummaryV3\Offer\BookingAvailability;
 use CultuurNet\CalendarSummaryV3\Offer\CalendarType;
@@ -27,7 +27,12 @@ final class SmallPeriodicHTMLFormatterTest extends TestCase
     protected function setUp(): void
     {
         $this->formatter = new SmallPeriodicHTMLFormatter(new Translator('nl_NL'));
-        CalendarSummaryTester::setTestNow(2021, 5, 3);
+        Chronos::setTestNow(new Chronos('2021-05-03'));
+    }
+
+    protected function tearDown(): void
+    {
+        Chronos::setTestNow();
     }
 
     public function testFormatAPeriodWithoutLeadingZeroes(): void
@@ -185,7 +190,7 @@ final class SmallPeriodicHTMLFormatterTest extends TestCase
 
     public function testFormatAPeriodThatStartsLaterToday(): void
     {
-        CalendarSummaryTester::setTestNow(2021, 5, 3, 10, 0);
+        Chronos::setTestNow(new Chronos('2021-05-03 10:00'));
 
         $offer = new Offer(
             OfferType::event(),
