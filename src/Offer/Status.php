@@ -6,35 +6,29 @@ namespace CultuurNet\CalendarSummaryV3\Offer;
 
 use InvalidArgumentException;
 
-final class Status
+final readonly class Status
 {
-    private const AVAILABLE = 'Available';
-    private const UNAVAILABLE = 'Unavailable';
-    private const TEMPORARILY_UNAVAILABLE = 'TemporarilyUnavailable';
+    private const string AVAILABLE = 'Available';
+    private const string UNAVAILABLE = 'Unavailable';
+    private const string TEMPORARILY_UNAVAILABLE = 'TemporarilyUnavailable';
 
-    private const ALLOWED_TYPES = [
+    private const array ALLOWED_TYPES = [
         self::AVAILABLE,
         self::UNAVAILABLE,
         self::TEMPORARILY_UNAVAILABLE,
     ];
 
-    /**
-     * @var string
-     */
-    private $type;
+    private string $type;
 
     /**
-     * @var string[][]
+     * @param array<string, string> $reason
      */
-    private $reason;
-
-    public function __construct(string $type, array $reason)
+    public function __construct(string $type, private array $reason)
     {
         if (!in_array($type, self::ALLOWED_TYPES)) {
             throw new InvalidArgumentException('Invalid status type: ' . $type);
         }
         $this->type = $type;
-        $this->reason = $reason;
     }
 
     public function getType(): string
@@ -52,7 +46,7 @@ final class Status
     }
 
     /**
-     * @param string[][] $data
+     * @param array{type: string, reason?: array<string, string>} $data
      */
     public static function fromArray(array $data): self
     {

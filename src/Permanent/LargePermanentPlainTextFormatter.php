@@ -10,16 +10,10 @@ use CultuurNet\CalendarSummaryV3\PlainTextSummaryBuilder;
 use CultuurNet\CalendarSummaryV3\PlainTextWeekSchemeFormatter;
 use CultuurNet\CalendarSummaryV3\Translator;
 
-final class LargePermanentPlainTextFormatter implements PermanentFormatterInterface
+final readonly class LargePermanentPlainTextFormatter implements PermanentFormatterInterface
 {
-    /**
-     * @var Translator
-     */
-    private $translator;
-
-    public function __construct(Translator $translator)
+    public function __construct(private Translator $translator)
     {
-        $this->translator = $translator;
     }
 
     public function format(Offer $offer): string
@@ -30,6 +24,10 @@ final class LargePermanentPlainTextFormatter implements PermanentFormatterInterf
 
         if ($offer->getStatus()->getType() === 'TemporarilyUnavailable') {
             return ucfirst($this->translator->translate('postponed'));
+        }
+
+        if (!$offer->getBookingAvailability()->isAvailable()) {
+            return ucfirst($this->translator->translate('sold_out'));
         }
 
         if (!$offer->getOpeningHours()->isEmpty()) {

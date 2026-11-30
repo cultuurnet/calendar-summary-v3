@@ -9,7 +9,7 @@ use CultuurNet\CalendarSummaryV3\Offer\Period;
 /**
  * Renders a list of periods as a collapsible list.
  */
-final class HtmlPeriodListFormatter
+final readonly class HtmlPeriodListFormatter
 {
     private DateFormatter $formatter;
 
@@ -80,7 +80,7 @@ final class HtmlPeriodListFormatter
 
         $description = $period->getDescriptionForLanguage($this->translator->getLanguageCode());
         if ($description !== '') {
-            $output .= '<span class="cf-description">(' . $description . ')</span>';
+            $output .= '<span class="cf-description">(' . htmlspecialchars($description, ENT_NOQUOTES) . ')</span>';
         }
 
         if ($formatContent !== null) {

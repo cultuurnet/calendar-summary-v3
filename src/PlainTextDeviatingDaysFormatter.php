@@ -9,7 +9,7 @@ use CultuurNet\CalendarSummaryV3\Offer\Offer;
 /**
  * Renders the adjusted days followed by the closed days as plain text.
  */
-final class PlainTextDeviatingDaysFormatter
+final readonly class PlainTextDeviatingDaysFormatter
 {
     private PlainTextAdjustedDaysFormatter $adjustedDaysFormatter;
 

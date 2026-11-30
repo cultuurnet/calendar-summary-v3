@@ -7,6 +7,7 @@ namespace CultuurNet\CalendarSummaryV3;
 use CultuurNet\CalendarSummaryV3\Offer\Childcare;
 use CultuurNet\CalendarSummaryV3\Offer\OpeningHour;
 use CultuurNet\CalendarSummaryV3\Offer\OpeningHours;
+use CultuurNet\CalendarSummaryV3\Offer\DayOfWeek;
 
 /**
  * Renders the opening hours of a week as plain text.
@@ -140,7 +141,8 @@ final class PlainTextWeekSchemeFormatter
     {
         $lines = [];
 
-        foreach (OpeningHour::ALLOWED_DAYS as $dayOfWeek) {
+        foreach (DayOfWeek::cases() as $day) {
+            $dayOfWeek = $day->value;
             $timespans = $timespansPerDay[$dayOfWeek] ?? [];
 
             if (!$timespans && $this->withoutClosedDays) {

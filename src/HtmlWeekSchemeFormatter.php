@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace CultuurNet\CalendarSummaryV3;
 
 use CultuurNet\CalendarSummaryV3\Offer\Childcare;
-use CultuurNet\CalendarSummaryV3\Offer\OpeningHour;
 use CultuurNet\CalendarSummaryV3\Offer\OpeningHours;
+use CultuurNet\CalendarSummaryV3\Offer\DayOfWeek;
 use DateTimeImmutable;
 
 /**
@@ -272,7 +272,8 @@ final class HtmlWeekSchemeFormatter
         }
 
         $sortedDays = [];
-        foreach (OpeningHour::ALLOWED_DAYS as $dayOfWeek) {
+        foreach (DayOfWeek::cases() as $day) {
+            $dayOfWeek = $day->value;
             if (isset($formattedDays[$dayOfWeek])) {
                 $sortedDays[$dayOfWeek] = $formattedDays[$dayOfWeek];
             } elseif ($this->withEveryDayOfTheWeek) {

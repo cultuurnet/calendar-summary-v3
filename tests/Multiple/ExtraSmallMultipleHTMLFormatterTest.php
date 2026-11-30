@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3\Multiple;
 
-use Carbon\CarbonImmutable;
-use CultuurNet\CalendarSummaryV3\CalendarSummaryTester;
+use Cake\Chronos\Chronos;
 use CultuurNet\CalendarSummaryV3\HtmlFixture;
 use CultuurNet\CalendarSummaryV3\Offer\BookingAvailability;
 use CultuurNet\CalendarSummaryV3\Offer\CalendarType;
@@ -28,7 +27,12 @@ final class ExtraSmallMultipleHTMLFormatterTest extends TestCase
     protected function setUp(): void
     {
         $this->formatter = new ExtraSmallMultipleHTMLFormatter(new Translator('nl_NL'));
-        CalendarSummaryTester::setTestNow(2021, 5, 3);
+        Chronos::setTestNow(new Chronos('2021-05-03'));
+    }
+
+    protected function tearDown(): void
+    {
+        Chronos::setTestNow();
     }
 
     public function testFormatMultipleWithoutLeadingZeroes(): void
@@ -158,8 +162,8 @@ final class ExtraSmallMultipleHTMLFormatterTest extends TestCase
             OfferType::event(),
             new Status('Available', []),
             new BookingAvailability('Available'),
-            CarbonImmutable::create(2021, 10, 8)->setTime(12, 0),
-            CarbonImmutable::create(2021, 10, 8)->setTime(14, 0),
+            new Chronos('2021-10-08 12:00'),
+            new Chronos('2021-10-08 14:00'),
             CalendarType::multiple()
         );
 

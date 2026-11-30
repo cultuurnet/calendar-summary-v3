@@ -11,7 +11,7 @@ use IteratorAggregate;
 /**
  * @implements IteratorAggregate<int, OpeningHour>
  */
-final class OpeningHours implements IteratorAggregate, Countable
+final readonly class OpeningHours implements IteratorAggregate, Countable
 {
     /**
      * @var OpeningHour[]
@@ -50,9 +50,9 @@ final class OpeningHours implements IteratorAggregate, Countable
     {
         $sorted = $this->openingHours;
 
-        usort($sorted, static function (OpeningHour $a, OpeningHour $b) {
-            $weekdayA = array_search($a->getDaysOfWeek()[0], OpeningHour::ALLOWED_DAYS);
-            $weekdayB = array_search($b->getDaysOfWeek()[0], OpeningHour::ALLOWED_DAYS);
+        usort($sorted, static function (OpeningHour $a, OpeningHour $b): int {
+            $weekdayA = self::firstWeekdayPosition($a);
+            $weekdayB = self::firstWeekdayPosition($b);
             $fullHoursA = $weekdayA * 24 + (int) $a->getOpens();
             $fullHoursB = $weekdayB * 24 + (int) $b->getOpens();
 
@@ -60,6 +60,17 @@ final class OpeningHours implements IteratorAggregate, Countable
         });
 
         return new self($sorted);
+    }
+
+    /**
+     * An opening hour without days of the week is accepted from the JSON-LD, so it sorts first
+     * instead of breaking the whole summary.
+     */
+    private static function firstWeekdayPosition(OpeningHour $openingHour): int
+    {
+        $firstDay = $openingHour->getDaysOfWeek()[0] ?? null;
+
+        return $firstDay === null ? 0 : DayOfWeek::from($firstDay)->position();
     }
 
     /**
@@ -86,14 +97,12 @@ final class OpeningHours implements IteratorAggregate, Countable
         foreach ($daysPerTimespans as $daysOfWeek) {
             $groups[] = new self(
                 array_map(
-                    static function (OpeningHour $timespan) use ($daysOfWeek): OpeningHour {
-                        return new OpeningHour(
-                            $daysOfWeek,
-                            $timespan->getOpens(),
-                            $timespan->getCloses(),
-                            $timespan->getChildcare()
-                        );
-                    },
+                    static fn (OpeningHour $timespan): OpeningHour => new OpeningHour(
+                        $daysOfWeek,
+                        $timespan->getOpens(),
+                        $timespan->getCloses(),
+                        $timespan->getChildcare()
+                    ),
                     $timespansPerDay[$daysOfWeek[0]]
                 )
             );
@@ -132,9 +141,7 @@ final class OpeningHours implements IteratorAggregate, Countable
         return new self(
             array_filter(
                 $this->openingHours,
-                static function (OpeningHour $openingHour) use ($dayOfWeek): bool {
-                    return in_array($dayOfWeek, $openingHour->getDaysOfWeek(), true);
-                }
+                static fn (OpeningHour $openingHour): bool => in_array($dayOfWeek, $openingHour->getDaysOfWeek(), true)
             )
         );
     }
@@ -152,9 +159,9 @@ final class OpeningHours implements IteratorAggregate, Countable
         }
 
         $closedDaysOfWeek = [];
-        foreach (OpeningHour::ALLOWED_DAYS as $dayOfWeek) {
-            if ($this->onDayOfWeek($dayOfWeek)->isEmpty()) {
-                $closedDaysOfWeek[] = $dayOfWeek;
+        foreach (DayOfWeek::cases() as $dayOfWeek) {
+            if ($this->onDayOfWeek($dayOfWeek->value)->isEmpty()) {
+                $closedDaysOfWeek[] = $dayOfWeek->value;
             }
         }
 
@@ -241,6 +248,9 @@ final class OpeningHours implements IteratorAggregate, Countable
         return count($this->openingHours);
     }
 
+    /**
+     * @return ArrayIterator<int, OpeningHour>
+     */
     public function getIterator(): ArrayIterator
     {
         return new ArrayIterator($this->openingHours);
@@ -254,9 +264,7 @@ final class OpeningHours implements IteratorAggregate, Countable
     {
         return array_filter(
             $this->openingHours,
-            static function (OpeningHour $openingHour) use ($daysOfWeek): bool {
-                return $daysOfWeek === $openingHour->getDaysOfWeek();
-            }
+            static fn (OpeningHour $openingHour): bool => $daysOfWeek === $openingHour->getDaysOfWeek()
         );
     }
 }

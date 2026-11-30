@@ -11,19 +11,13 @@ use CultuurNet\CalendarSummaryV3\Translator;
 use CultuurNet\CalendarSummaryV3\Offer\Offer;
 use DateTimeImmutable;
 
-final class MediumPermanentHTMLFormatter implements PermanentFormatterInterface
+final readonly class MediumPermanentHTMLFormatter implements PermanentFormatterInterface
 {
     use MediumPermanentWeekScheme;
 
-    /**
-     * @var DateFormatter
-     */
-    private $formatter;
+    private DateFormatter $formatter;
 
-    /**
-     * @var Translator
-     */
-    private $translator;
+    private Translator $translator;
 
     public function __construct(Translator $translator)
     {

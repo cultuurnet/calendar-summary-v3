@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3;
 
-use CultuurNet\CalendarSummaryV3\Middleware\FormatterMiddleware;
 use CultuurNet\CalendarSummaryV3\Middleware\NonAvailablePlacePlainTextFormatter;
 use CultuurNet\CalendarSummaryV3\Multiple\ExtraSmallMultiplePlainTextFormatter;
 use CultuurNet\CalendarSummaryV3\Multiple\SmallMultiplePlainTextFormatter;
@@ -25,17 +24,14 @@ use CultuurNet\CalendarSummaryV3\Permanent\LargePermanentPlainTextFormatter;
 use CultuurNet\CalendarSummaryV3\Multiple\LargeMultiplePlainTextFormatter;
 use CultuurNet\CalendarSummaryV3\Multiple\MediumMultiplePlainTextFormatter;
 
-final class CalendarPlainTextFormatter implements CalendarFormatterInterface
+final readonly class CalendarPlainTextFormatter implements CalendarFormatterInterface
 {
     /**
      * @var array[]
      */
-    private $mapping;
+    private array $mapping;
 
-    /**
-     * @var FormatterMiddleware
-     */
-    private $middleware;
+    private NonAvailablePlacePlainTextFormatter $middleware;
 
     public function __construct(
         string $langCode = 'nl_BE',
@@ -99,9 +95,7 @@ final class CalendarPlainTextFormatter implements CalendarFormatterInterface
 
         return $this->middleware->format(
             $offer,
-            function ($offer) use ($formatter) {
-                return $formatter->format($offer);
-            }
+            fn ($offer): string => $formatter->format($offer)
         );
     }
 }

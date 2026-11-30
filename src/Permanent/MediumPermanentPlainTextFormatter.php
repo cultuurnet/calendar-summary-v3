@@ -11,19 +11,13 @@ use CultuurNet\CalendarSummaryV3\Translator;
 use CultuurNet\CalendarSummaryV3\Offer\Offer;
 use DateTimeImmutable;
 
-final class MediumPermanentPlainTextFormatter implements PermanentFormatterInterface
+final readonly class MediumPermanentPlainTextFormatter implements PermanentFormatterInterface
 {
     use MediumPermanentWeekScheme;
 
-    /**
-     * @var DateFormatter
-     */
-    private $formatter;
+    private DateFormatter $formatter;
 
-    /**
-     * @var Translator
-     */
-    private $translator;
+    private Translator $translator;
 
     public function __construct(Translator $translator)
     {
@@ -39,6 +33,10 @@ final class MediumPermanentPlainTextFormatter implements PermanentFormatterInter
 
         if ($offer->getStatus()->getType() === 'TemporarilyUnavailable') {
             return ucfirst($this->translator->translate('postponed'));
+        }
+
+        if (!$offer->getBookingAvailability()->isAvailable()) {
+            return ucfirst($this->translator->translate('sold_out'));
         }
 
         if (!$offer->getOpeningHours()->isEmpty()) {

@@ -6,16 +6,16 @@ namespace CultuurNet\CalendarSummaryV3;
 
 use CultuurNet\CalendarSummaryV3\Offer\AdjustedDay;
 use CultuurNet\CalendarSummaryV3\Offer\Childcare;
-use CultuurNet\CalendarSummaryV3\Offer\OpeningHour;
 use CultuurNet\CalendarSummaryV3\Offer\OpeningHours;
 use CultuurNet\CalendarSummaryV3\Offer\Period;
 use CultuurNet\CalendarSummaryV3\Permanent\MediumPermanentWeekScheme;
+use CultuurNet\CalendarSummaryV3\Offer\DayOfWeek;
 
 /**
  * Renders the periods during which the regular opening hours are replaced by
  * other opening hours as a collapsible list.
  */
-final class HtmlAdjustedDaysFormatter
+final readonly class HtmlAdjustedDaysFormatter
 {
     use MediumPermanentWeekScheme;
 
@@ -41,11 +41,9 @@ final class HtmlAdjustedDaysFormatter
             $adjustedDays,
             'cf-adjusted-days',
             'except_during',
-            function (Period $adjustedDay): string {
-                return $adjustedDay instanceof AdjustedDay
-                    ? $this->generateOpeningHoursOfPeriod($adjustedDay->getOpeningHours())
-                    : '';
-            }
+            fn (Period $adjustedDay): string => $adjustedDay instanceof AdjustedDay
+                ? $this->generateOpeningHoursOfPeriod($adjustedDay->getOpeningHours())
+                : ''
         );
     }
 
@@ -148,7 +146,7 @@ final class HtmlAdjustedDaysFormatter
         // because the first day of the week differs per locale.
         $weekDaysOpen = [];
         foreach ($daysOfWeek as $dayOfWeek) {
-            $weekDaysOpen[(int) array_search($dayOfWeek, OpeningHour::ALLOWED_DAYS, true)] = $dayOfWeek;
+            $weekDaysOpen[DayOfWeek::from($dayOfWeek)->position()] = $dayOfWeek;
         }
 
         return ucfirst(implode(', ', $this->getWeekScheme($weekDaysOpen, $this->formatter, false)));

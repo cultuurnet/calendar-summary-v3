@@ -7,11 +7,11 @@ jobs:
         runs-on: ubuntu-latest
         strategy:
             matrix:
-                php-versions: ['7.4', '8.0', '8.1']
+                php-versions: ['8.3']
         name: PHP ${{ matrix.php-versions }}
         steps:
             - name: 📤 Checkout project
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
 
             - name: 🐘 Install PHP
               uses: shivammathur/setup-php@v2
@@ -31,12 +31,12 @@ jobs:
         name: Code style
         steps:
             - name: 📤 Checkout project
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
 
             - name: 🐘 Install PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.1'
+                  php-version: '8.3'
                   tools: composer:v2
 
             - name: 📦 Install dependencies
@@ -50,12 +50,12 @@ jobs:
         name: Static Analysis
         steps:
             - name: 📤 Checkout project
-              uses: actions/checkout@v2
+              uses: actions/checkout@v4
 
             - name: 🐘 Install PHP
               uses: shivammathur/setup-php@v2
               with:
-                  php-version: '8.1'
+                  php-version: '8.3'
                   tools: composer:v2
 
             - name: 📦 Install dependencies

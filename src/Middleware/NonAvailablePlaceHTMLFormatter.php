@@ -9,17 +9,10 @@ use CultuurNet\CalendarSummaryV3\HtmlAvailabilityFormatter;
 use CultuurNet\CalendarSummaryV3\Translator;
 use CultuurNet\CalendarSummaryV3\Offer\Offer;
 
-final class NonAvailablePlaceHTMLFormatter implements FormatterMiddleware
+final readonly class NonAvailablePlaceHTMLFormatter implements FormatterMiddleware
 {
-    /**
-     * @var Translator
-     */
-    private $translator;
-
-    public function __construct(
-        Translator $translator
-    ) {
-        $this->translator = $translator;
+    public function __construct(private Translator $translator)
+    {
     }
 
 
