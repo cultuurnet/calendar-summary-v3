@@ -12,8 +12,8 @@ use CultuurNet\CalendarSummaryV3\Offer\Offer;
 use CultuurNet\CalendarSummaryV3\Offer\OfferType;
 use CultuurNet\CalendarSummaryV3\Offer\Status;
 use CultuurNet\CalendarSummaryV3\Translator;
-use CultuurNet\UDB3\Search\FileReader;
-use CultuurNet\UDB3\Search\Json;
+use CultuurNet\CalendarSummaryV3\FileReader;
+use CultuurNet\CalendarSummaryV3\Json;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 

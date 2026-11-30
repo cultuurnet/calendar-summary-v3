@@ -9,7 +9,7 @@ use CultuurNet\CalendarSummaryV3\Offer\Childcare;
 use CultuurNet\CalendarSummaryV3\Offer\OpeningHours;
 use CultuurNet\CalendarSummaryV3\Offer\Period;
 use CultuurNet\CalendarSummaryV3\Permanent\MediumPermanentWeekScheme;
-use CultuurNet\UDB3\Search\Offer\DayOfWeek;
+use CultuurNet\CalendarSummaryV3\Offer\DayOfWeek;
 
 /**
  * Renders the periods during which the regular opening hours are replaced by

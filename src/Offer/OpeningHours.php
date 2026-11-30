@@ -6,7 +6,6 @@ namespace CultuurNet\CalendarSummaryV3\Offer;
 
 use ArrayIterator;
 use Countable;
-use CultuurNet\UDB3\Search\Offer\DayOfWeek;
 use IteratorAggregate;
 
 /**

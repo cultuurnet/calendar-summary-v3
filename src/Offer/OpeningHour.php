@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3\Offer;
 
-use CultuurNet\UDB3\Search\Offer\DayOfWeek;
 use InvalidArgumentException;
 
 final readonly class OpeningHour

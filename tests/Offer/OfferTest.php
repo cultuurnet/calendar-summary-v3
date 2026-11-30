@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3\Offer;
 
-use CultuurNet\UDB3\Search\FileReader;
-use CultuurNet\UDB3\Search\Json;
+use CultuurNet\CalendarSummaryV3\FileReader;
+use CultuurNet\CalendarSummaryV3\Json;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use LogicException;

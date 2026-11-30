@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace CultuurNet\CalendarSummaryV3\Offer;
 
-use CultuurNet\UDB3\Search\Json;
 use DateTimeImmutable;
 use DateTimeZone;
 use LogicException;
@@ -51,7 +50,7 @@ final class Offer
 
     public static function fromJsonLd(string $json): self
     {
-        $data = Json::decodeAssociatively($json);
+        $data = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
 
         $offer = new self(
             OfferType::fromContext(strtolower($data['@context'])),

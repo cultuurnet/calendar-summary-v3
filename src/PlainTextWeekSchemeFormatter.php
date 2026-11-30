@@ -7,7 +7,7 @@ namespace CultuurNet\CalendarSummaryV3;
 use CultuurNet\CalendarSummaryV3\Offer\Childcare;
 use CultuurNet\CalendarSummaryV3\Offer\OpeningHour;
 use CultuurNet\CalendarSummaryV3\Offer\OpeningHours;
-use CultuurNet\UDB3\Search\Offer\DayOfWeek;
+use CultuurNet\CalendarSummaryV3\Offer\DayOfWeek;
 
 /**
  * Renders the opening hours of a week as plain text.
