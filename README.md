@@ -9,6 +9,19 @@ as HTML or plain text, in Dutch, French, German and English.
 composer require cultuurnet/calendar-summary-v3
 ```
 
+## Upgrading to v5
+
+v5 needs PHP 8.3 and uses `cakephp/chronos` instead of `nesbot/carbon`. Freeze the clock in tests
+with `Chronos::setTestNow()`.
+
+- `Offer::getStartDate()`, `getEndDate()` and `getCalendarType()` no longer return `null`. They
+  throw a `LogicException` when the offer has none.
+- All classes are `readonly` where possible, so subclasses must be `readonly` too.
+- `Locales::BY_LANGUAGE` maps the languages `nl`, `fr`, `de` and `en` to the locale the formatters
+  use for them.
+- An open but fully booked place shows as sold out, and the status reason and period description are
+  escaped in HTML.
+
 ## How it works
 
 You parse an `Offer` instance from JSONLD and ask a formatter for a size. Two things decide what
@@ -86,7 +99,7 @@ Supported timezones can be found in this [list](http://php.net/manual/en/timezon
 <?php
 
 // Make sure to either deserialize the Event/Place from JSON, or set the necessary properties through setCalendarType() etc.
-$offer = new \CultuurNet\CalendarSummaryV3\Offer\Offer::fromJsonLd('JSONLD_STRING');
+$offer = \CultuurNet\CalendarSummaryV3\Offer\Offer::fromJsonLd('JSONLD_STRING');
 
 // This will format the calendar info of `$offer` in a medium HTML output
 $calendarHTML = new \CultuurNet\CalendarSummaryV3\CalendarHTMLFormatter('nl_BE', true, 'Europe/Brussels');
