@@ -13,7 +13,6 @@ final class TranslatorTest extends TestCase
     public function testEveryLanguageHasTheSameLabels(): void
     {
         $property = new ReflectionProperty(Translator::class, 'messages');
-        $property->setAccessible(true);
         $messages = $property->getValue(new Translator('nl_BE'));
 
         $this->assertSame(['en', 'nl', 'fr', 'de'], array_keys($messages));

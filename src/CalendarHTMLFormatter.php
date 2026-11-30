@@ -95,7 +95,7 @@ final readonly class CalendarHTMLFormatter implements CalendarFormatterInterface
 
         return $this->middleware->format(
             $offer,
-            fn ($offer) => $formatter->format($offer)
+            fn ($offer): string => $formatter->format($offer)
         );
     }
 }
