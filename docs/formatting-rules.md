@@ -64,7 +64,8 @@ Within a summary:
 3. a childcare that every day shares
 4. the adjusted days (`xl`) or the warning that they exist (`lg`)
 5. the closed days (`xl`): first the days of the week without opening hours (`Elke zondag gesloten`),
-   then the closed periods. In `xl` permanent those days are left out of the week scheme.
+   then the closed periods. This holds for both permanent and periodic. Those days are left out of
+   the week scheme.
 
 ## Availability of a permanent offer
 
