@@ -54,6 +54,10 @@ final readonly class ExtraLargePeriodicPlainTextFormatter implements PeriodicFor
 
         $summary = $summary->appendAvailability($offer->getStatus(), $offer->getBookingAvailability());
 
-        return $summary->toString() . $this->deviatingDaysFormatter->format($offer);
+        // The days without opening hours are listed among the closed days, like in xl permanent.
+        return $summary->toString() . $this->deviatingDaysFormatter->format(
+            $offer,
+            $offer->getOpeningHours()->closedDaysOfWeek()
+        );
     }
 }
