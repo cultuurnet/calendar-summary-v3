@@ -47,7 +47,11 @@ final readonly class ExtraLargePeriodicHTMLFormatter implements PeriodicFormatte
                 ->toString();
         }
 
-        $output .= $this->deviatingDaysFormatter->format($offer);
+        // The days without opening hours are listed among the closed days, like in xl permanent.
+        $output .= $this->deviatingDaysFormatter->format(
+            $offer,
+            $offer->getOpeningHours()->closedDaysOfWeek()
+        );
 
         return trim(HtmlSummaryFormatter::format($output));
     }

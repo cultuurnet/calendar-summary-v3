@@ -61,6 +61,21 @@ final class ExtraLargePeriodicHTMLFormatterTest extends TestCase
         );
     }
 
+    public function testItListsNoClosedDaysOfTheWeekWhenOpenEveryDay(): void
+    {
+        $place = $this->availablePlace()->withOpeningHours(
+            [
+                new OpeningHour(
+                    ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'],
+                    '10:00',
+                    '18:00'
+                ),
+            ]
+        );
+
+        $this->assertStringNotContainsString('cf-closed-days', $this->formatter->format($place));
+    }
+
     public function testFormatAPeriodWithSingleTimeBlocksWithUnavailableStatus(): void
     {
         $event = (new Offer(
